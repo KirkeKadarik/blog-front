@@ -1,17 +1,49 @@
+<script setup>
+ import { ref } from 'vue'
+
+  const tab = ref(null)
+
+  const items = {
+    'Home': '/',
+    'Cats': '/cats',
+    'Kittens': '/kittens',
+    'Nuustik': '/kittens/nuustik',
+    'any cat name': '/kittens/anycatnamehere',
+  }
+</script>
 <template>
-  <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/">Home</NuxtLink></li>
-        <li><NuxtLink to="/cats">Cats</NuxtLink></li>
-        <li><NuxtLink to="/kittens">Kittens</NuxtLink></li>
-        <li><NuxtLink to="/kittens/nuustik">Nuustik</NuxtLink></li>
-        <li><NuxtLink to="/kittens/anycatnamehere">Any Cat Name</NuxtLink></li>
-      </ul>
-    </nav>
+  <v-app>
+
+    <v-toolbar color="primary">
+      <v-app-bar-nav-icon></v-app-bar-nav-icon>
+
+      <v-toolbar-title>Your Dashboard</v-toolbar-title>
+
+      <v-btn icon="mdi-magnify"></v-btn>
+
+      <v-btn icon="mdi-dots-vertical"></v-btn>
+
+      <template v-slot:extension>
+        <v-tabs
+          v-model="tab"
+          align-tabs="title"
+        >
+          <v-tab
+            v-for="(url, name) in items"
+            :key="name"
+            :text="name"
+            :value="name"
+            :to="url"
+          ></v-tab>
+        </v-tabs>
+      </template>
+    </v-toolbar>
+
+   
     <NuxtRouteAnnouncer />
     <NuxtPage />
-    <p>Hello NUXT</p>
-    <Btn></Btn>
-  </div>
+
+
+  </v-app>
 </template>
+
