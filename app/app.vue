@@ -1,4 +1,5 @@
-<template>
+<!-- <template>
+ <UApp>
   <div>
     <nav>
       <ul>
@@ -13,5 +14,44 @@
     <NuxtPage />
     <p>Hello NUXT</p>
     <Btn></Btn>
+     </UApp>
   </div>
+</template> -->
+
+<script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
+const items = ref<NavigationMenuItem[]>([
+  {
+    label: 'Home',
+    to: '/',
+    
+  },
+  {
+    label: 'Cats',
+    to: '/cats',
+  
+  },
+  {
+    label: 'Kittens',
+    to: '/kittens',
+   
+  },
+  {
+    label: 'Nuustik',
+    to: '/kittens/nuustik',
+  },
+  {
+    label: 'Any Cat Name',
+    to: '/kittens/anycatnamehere',
+  }
+])
+</script>
+
+<template>
+  <UNavigationMenu :items="items" />
+ <NuxtRouteAnnouncer />
+    <NuxtPage />
 </template>
+
+
